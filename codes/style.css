@@ -1,0 +1,79 @@
+* { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial; }
+    .container { display: flex; height: 100vh; }
+    .left-part, .center-part, .right-part {
+      flex: 1; padding: 20px; border: 1px solid #ccc; overflow-y: auto;
+    }
+    #userForm {
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  padding: 20px;
+  background-color: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  max-width: 320px;
+}
+button {
+  background-color: #007BFF; 
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+
+
+   .left-part {
+  flex: 1;
+  background: #f8f8f8;
+  border: 1px solid #ccc;
+  display: flex;
+  justify-content: center;  
+  align-items: center;     
+}
+#adminPanel {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto; 
+  background-color: #f9f9f9;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+#seatContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin: auto;
+}
+
+
+
+
+.center-part {
+  flex: 2;
+  background: #fff;
+  padding: 20px;
+  border: 1px solid #ccc;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+
+
+    .right-part { background: #f0f0f0; }
+    input, button { width: 100%; padding: 8px; margin: 5px 0; }
+    .seat { width: 40px; height: 40px; margin: 4px; display: inline-block; background: #ddd; cursor: pointer; text-align: center; line-height: 40px; border-radius: 4px; position: relative; }
+    .seat:hover::after {
+      content: attr(data-price) " $";
+      position: absolute; top: -25px; left: 50%; transform: translateX(-50%);
+      background: #333; color: #fff; padding: 2px 6px; font-size: 12px; border-radius: 4px;
+    }
+    .seat.selected { background: green; color: white; }

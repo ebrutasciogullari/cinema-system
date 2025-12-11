@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cinema Reservation System</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div class="container">
+
+  
+  <div class="left-part">
+    <form id="userForm">
+    <h2>User Information</h2>
+     <label for="name">Name:</label>
+      <input type="text" id="name"  required>
+      <label for="surname">Surname:</label>
+      <input type="text" id="surname"  required>
+      <label for="email">E-Mail:</label>
+      <input type="email" id="email" required>
+      <label for="tel">Phone:</label>
+      <input type="tel" id="phone"  required pattern="[0-9]{10}">
+      <label for="age">Age:</label>
+      <input type="number" id="age" min="0" required>
+      <button type="submit" >Submit</button>
+    </form>
+
+  </div>
+
+
+  <div class="center-part">
+    <div id="adminPanel" style="display: none; margin-top: 20px;">
+      <h3>Saloon Settings(Admin)</h3>
+      <input type="number" id="rows" placeholder="Number of rows" min="1" required>
+      <input type="number" id="cols" placeholder="Number of columns" min="1" required>
+      <button onclick="createSeats()">Create seating plan</button>
+    </div>
+  
+     
+    <h2 id="seatTitle" style="margin: auto; display: none;">Seats</h2> 
+      <div id="seatContainer">
+      </div>
+      <p id="seatInfo" style="margin: auto; display: none;">Selected seats are marked in green.</p>
+  </div>
+  
+ 
+  <div class="right-part">
+    <h2>Reservation information</h2>
+    <div id="reservationInfo">
+      <p>
+No user information has been entered yet.</p>
+    </div>
+    <button type= "button" onclick="confirmReservation()">Confirm Selection</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
